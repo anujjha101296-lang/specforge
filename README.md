@@ -172,8 +172,8 @@ PY=.venv/bin/python bash scripts/reproduce_all.sh   # full evidence set incl. re
 
 ## Slides and demo
 
-- `slides/SpecForge_Track1.pptx`: 5 slides (problem → pipeline → tasks → evidence → findings).
-- `demo/SpecForge_demo.mp4`: a 74 s end-to-end walkthrough rendered from the real terminal output of this run (catalog, one-command run, a task spec, package layout, grading matrix, red-team, reproducibility and fresh variants).
+- `slides/SpecForge_Innodata_Submission.pdf` / `.pptx`: the official Innodata 11-slide submission template, filled in: idea, opportunity, features, process flow, product screens, architecture, technologies, cost, requirements map.
+- `demo/SpecForge_demo.mp4`: an 83 s end-to-end walkthrough rendered from the real terminal output of this run (catalog, one-command run, a task spec, package layout, grading matrix, red-team, reproducibility, fresh variants and the 3D console).
 - `docs/DEMO_SCRIPT.md`: the 5-minute live demo plan.
 - `site/index.html`: the SpecForge Console. Open it in a browser; it needs internet access for Three.js and fonts from jsDelivr.
   - The hero is a WebGL scene (Three.js with bloom) that encodes the real run: the molten core is the factory, 5 clickable ingots are the tasks, and 2,434 points are the regression tests guarding every task.

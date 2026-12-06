@@ -4,176 +4,180 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SpecForge Console: feature tasks for pallets/click</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/syne@5/700.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/syne@5/800.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
 <style>
+/* VOICE: precise, evidence-first. IDEA: a benchmark engine, a network that wires tasks to the tests that judge them.
+   PICTURE: 3D engine core, five amber task nodes, a blue shell of 2,434 regression-test nodes, pulses on the links.
+   COLOUR/TYPE: event navy, electric blue to amber; Sora display, Inter text, JetBrains Mono for code only.
+   LAYOUT: dark engine hero, then light report bands like the official slides. */
 :root{
-  --steel:#121A26; --steel-2:#18222F; --steel-3:#223044; --line:#2C3B50;
-  --slag:#8A94A6; --text:#E8ECF2; --molten:#FFB547; --molten-2:#FF6A1A; --ember:#C8371C;
-  --pass:#3DDC97; --fail:#FF5D5D; --info:#7FA7FF;
-  --display:"Syne",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --code:"JetBrains Mono",ui-monospace,monospace;
+  --navy:#081230; --navy-2:#0E1B45; --blue:#2D6BFF; --cyan:#4CC3FF; --amber:#FF9A2E; --amber-2:#E0620F;
+  --paper:#F4F6FB; --card:#FFFFFF; --ink:#0D1633; --ink-2:#4A5677; --rule:#DCE2EE;
+  --pass:#0E9E68; --fail:#D63B40; --grad:linear-gradient(90deg,#2D6BFF,#7A5CFF 45%,#FF9A2E);
+  --display:"Sora",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --code:"JetBrains Mono",ui-monospace,monospace;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--steel);color:var(--text);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
-a{color:var(--molten)}
-:focus-visible{outline:2px solid var(--molten);outline-offset:3px;border-radius:4px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.01em;margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
 h2{font-size:clamp(28px,3.4vw,42px);line-height:1.1}
-h3{font-size:20px;font-weight:700}
+h3{font-size:19px;font-weight:600}
 p{max-width:68ch}
-.muted{color:var(--slag)}
-section{padding:96px 0;border-top:1px solid var(--line)}
-section .lede{margin:14px 0 40px;color:var(--slag)}
+.muted{color:var(--ink-2)}
+code{font-family:var(--code);font-size:.92em}
+section{padding:92px 0;position:relative}
+section+section::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad)}
+section .lede{margin:14px 0 40px;color:var(--ink-2)}
 
-/* hero */
-#hero{position:relative;min-height:100vh;border:0;padding:0;overflow:hidden;display:flex;align-items:center}
+#hero{position:relative;min-height:100vh;padding:0;overflow:hidden;display:flex;align-items:center;background:radial-gradient(1200px 700px at 72% 50%,#12286B 0%,var(--navy) 62%);color:#EAF0FF}
+#hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--grad);z-index:3}
 #forge{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero-copy{position:relative;z-index:2;padding-top:40px;pointer-events:none}
-#hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(18,26,38,.92) 0%,rgba(18,26,38,.7) 34%,rgba(18,26,38,0) 60%)}
 .hero-copy > *{pointer-events:auto}
-.brand{font-family:var(--display);font-weight:700;font-size:18px;color:var(--molten);margin-bottom:28px}
-h1{font-size:clamp(44px,7vw,96px);line-height:.95;max-width:11ch}
-h1 .cast{display:block;color:transparent;-webkit-text-stroke:1.5px var(--molten)}
-.hero-copy p{font-size:19px;margin:28px 0 34px;max-width:46ch;color:#C9D1DD}
-.assay{display:grid;grid-template-columns:repeat(4,auto);gap:10px 36px;width:max-content;max-width:100%}
-.assay div{border-left:2px solid var(--line);padding-left:14px}
-.assay b{display:block;font-family:var(--display);font-size:30px;line-height:1.1}
-.assay b.ok{color:var(--pass)}
-.assay span{font-size:13px;color:var(--slag)}
-.hint{margin-top:40px;font-size:14px;color:var(--slag)}
-.tag{position:absolute;z-index:3;transform:translate(-50%,-140%);font:600 12px/1.2 var(--body);color:var(--text);background:rgba(18,26,38,.82);
-  border:1px solid var(--line);padding:5px 9px;border-radius:6px;white-space:nowrap;cursor:pointer;transition:border-color .2s}
-.tag:hover,.tag.on{border-color:var(--molten);color:var(--molten)}
-.cta{display:inline-flex;gap:14px;margin-top:4px}
-.btn{font:600 15px var(--body);padding:12px 18px;border-radius:8px;border:1px solid var(--line);background:var(--steel-2);color:var(--text);text-decoration:none;cursor:pointer}
-.btn.primary{background:var(--molten);color:#1B1206;border-color:var(--molten)}
-.btn:hover{border-color:var(--molten)}
+#hero .scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(8,18,48,.94) 0%,rgba(8,18,48,.72) 36%,rgba(8,18,48,0) 62%)}
+.brand{font-family:var(--display);font-weight:600;font-size:16px;color:#BFD0FF;margin-bottom:26px;display:flex;align-items:center;gap:10px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 14px var(--amber);flex:none}
+h1{font-size:clamp(40px,6vw,84px);line-height:1.02;max-width:13ch;font-weight:700}
+h1 .grad{display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy p{font-size:19px;margin:26px 0 32px;max-width:46ch;color:#C9D5F5}
+.assay{display:grid;grid-template-columns:repeat(4,auto);gap:10px 34px;width:max-content;max-width:100%}
+.assay div{border-left:2px solid #2A3E7A;padding-left:14px}
+.assay b{display:block;font-family:var(--display);font-size:28px;line-height:1.15;color:#fff}
+.assay b.ok{color:#4BE3A4}
+.assay span{font-size:13px;color:#9FB0DA}
+.hint{margin-top:36px;font-size:14px;color:#9FB0DA}
+.tag{position:absolute;z-index:3;transform:translate(-50%,-150%);font:600 12px/1.2 var(--body);color:#EAF0FF;background:rgba(8,18,48,.85);border:1px solid #2A3E7A;padding:5px 10px;border-radius:999px;white-space:nowrap;cursor:pointer;transition:border-color .2s,color .2s}
+.tag:hover,.tag.on{border-color:var(--amber);color:var(--amber)}
+.cta{display:inline-flex;gap:14px;flex-wrap:wrap}
+.btn{font:600 15px var(--body);padding:12px 18px;border-radius:10px;border:1px solid #2A3E7A;background:rgba(14,27,69,.7);color:#EAF0FF;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--grad);color:#fff;border-color:transparent}
+.btn:hover{border-color:var(--amber)}
 
-/* pipeline */
-.stages{display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative}
-.stage{padding:22px 18px 22px 0;border-top:2px solid var(--line);position:relative}
-.stage::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--steel);border:2px solid var(--molten)}
-.stage .n{font-family:var(--display);color:var(--molten);font-size:14px}
+.stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.stage{padding:24px 18px 22px 0;border-top:2px solid var(--rule);position:relative}
+.stage::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--blue);z-index:2}
+.stage:nth-child(n+5)::before{border-color:var(--amber)}
+.stage .n{font-family:var(--display);color:var(--blue);font-size:13px;font-weight:600}
 .stage h3{margin:6px 0 8px}
-.stage p{font-size:14px;color:var(--slag);margin:0}
-.stage .t{margin-top:12px;font-size:13px;color:var(--text)}
-.flow{height:2px;background:linear-gradient(90deg,transparent,var(--molten),transparent);background-size:30% 100%;background-repeat:no-repeat;
-  position:absolute;top:0;left:0;right:0;animation:flow 3.5s linear infinite}
+.stage p{font-size:14px;color:var(--ink-2);margin:0}
+.stage .t{margin-top:12px;font-size:13px;font-weight:600}
+.flow{height:2px;background:var(--grad);background-size:30% 100%;background-repeat:no-repeat;position:absolute;top:0;left:0;right:0;animation:flow 3.5s linear infinite;z-index:1}
 @keyframes flow{from{background-position:-40% 0}to{background-position:140% 0}}
 
-/* explorer */
-.explorer{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:start}
+.explorer{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start}
 .tlist{display:flex;flex-direction:column;gap:6px;position:sticky;top:20px}
-.tlist button{all:unset;cursor:pointer;padding:14px 16px;border-radius:10px;border:1px solid transparent;display:block}
-.tlist button:hover{background:var(--steel-2)}
-.tlist button[aria-selected=true]{background:var(--steel-2);border-color:var(--molten)}
+.tlist button{all:unset;cursor:pointer;padding:14px 16px;border-radius:12px;border:1px solid transparent;display:block}
+.tlist button:hover{background:var(--card)}
+.tlist button[aria-selected=true]{background:var(--card);border-color:var(--blue);box-shadow:0 6px 24px rgba(45,107,255,.12)}
 .tlist b{display:block;font-weight:600}
-.tlist span{font-size:13px;color:var(--slag)}
-.panel{background:var(--steel-2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.phead{padding:24px 26px;border-bottom:1px solid var(--line)}
-.phead p{margin:6px 0 16px;color:var(--slag)}
-.metrics{display:flex;flex-wrap:wrap;gap:22px}
+.tlist span{font-size:13px;color:var(--ink-2)}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:16px;overflow:hidden;box-shadow:0 10px 40px rgba(13,22,51,.06)}
+.phead{padding:24px 26px;border-bottom:1px solid var(--rule)}
+.phead p{margin:6px 0 16px;color:var(--ink-2)}
+.metrics{display:flex;flex-wrap:wrap;gap:24px}
 .metrics div b{display:block;font-family:var(--display);font-size:24px}
-.metrics div span{font-size:12px;color:var(--slag)}
+.metrics div span{font-size:12px;color:var(--ink-2)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.chip{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--steel-3);color:#C9D1DD}
-.tabs{display:flex;gap:2px;padding:0 18px;border-bottom:1px solid var(--line);background:var(--steel)}
-.tabs button{all:unset;cursor:pointer;padding:12px 14px;font-size:14px;color:var(--slag);border-bottom:2px solid transparent}
-.tabs button[aria-selected=true]{color:var(--text);border-color:var(--molten)}
-.code{margin:0;max-height:560px;overflow:auto;font:13px/1.55 var(--code);padding:18px 0;background:#0F1621;counter-reset:ln}
+.chip{font-size:13px;padding:4px 10px;border-radius:999px;background:#EAF0FF;color:#1E3B8F}
+.tabs{display:flex;gap:2px;padding:0 18px;border-bottom:1px solid var(--rule);overflow-x:auto}
+.tabs button{all:unset;cursor:pointer;padding:12px 14px;font-size:14px;color:var(--ink-2);border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--amber)}
+.code{margin:0;max-height:560px;overflow:auto;font:13px/1.55 var(--code);padding:18px 0;background:var(--navy);color:#DCE6FF;counter-reset:ln}
 .code div{white-space:pre;padding:0 22px 0 64px;position:relative;min-height:1.55em}
-.code div::before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:46px;text-align:right;color:#4A5A70}
-.code .add{background:rgba(61,220,151,.09);color:#B9F5D8}
-.code .del{background:rgba(255,93,93,.09);color:#FFC2C2}
-.code .hunk{color:var(--info)}
-.code .h{color:var(--molten)}
-.code .kw{color:#FF9E64}.code .str{color:#9ECE6A}.code .com{color:#5C6E86}
+.code div::before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:46px;text-align:right;color:#3E5291}
+.code .add{background:rgba(20,184,122,.13);color:#B7F3D9}
+.code .del{background:rgba(229,72,77,.13);color:#FFC6C8}
+.code .hunk{color:var(--cyan)}
+.code .h{color:var(--amber)}
+.code .kw{color:#FFB46B}.code .str{color:#8FE3B7}.code .com{color:#6475A8}
 .surv{padding:22px 26px}
 .surv table{width:100%;border-collapse:collapse;font-size:14px}
-.surv td,.surv th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-.surv code{font:12.5px var(--code)}
+.surv td,.surv th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
 
-/* evidence */
-.evgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:28px}
-.card{background:var(--steel-2);border:1px solid var(--line);border-radius:14px;padding:24px 26px}
+.evgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:24px 26px}
 .card h3{margin-bottom:6px}
-.card > p{color:var(--slag);font-size:14px;margin:0 0 18px}
+.card > p{color:var(--ink-2);font-size:14px;margin:0 0 18px}
 .matrix{width:100%;border-collapse:separate;border-spacing:6px}
-.matrix th{font:600 13px var(--body);color:var(--slag);text-align:left}
+.matrix th{font:600 13px var(--body);color:var(--ink-2);text-align:left}
 .cell{border-radius:8px;text-align:center;font:600 15px var(--body);padding:10px 0}
-.cell.zero{background:rgba(127,167,255,.12);color:var(--info)}
-.cell.one{background:rgba(61,220,151,.14);color:var(--pass)}
-.bars .row{display:grid;grid-template-columns:150px 1fr 60px;align-items:center;gap:12px;margin:10px 0;font-size:14px}
-.bars .track{height:12px;background:var(--steel-3);border-radius:6px;position:relative;overflow:hidden}
-.bars .fill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--ember),var(--molten));border-radius:6px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
-.bars .gate{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text);left:80%}
-.heat{display:grid;gap:4px;margin-top:6px}
-.heat{max-width:820px}
-.heat div{height:52px;border-radius:6px;display:grid;place-items:center;font-size:12px}
-.heat .lab{background:none;font-size:12px;color:var(--slag);height:auto;padding:4px;place-items:center start}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}
-.seg button{all:unset;cursor:pointer;padding:6px 12px;font-size:13px;color:var(--slag)}
-.seg button[aria-pressed=true]{background:var(--steel-3);color:var(--text)}
-.proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
-.proof{border:1px solid var(--line);border-radius:12px;padding:18px}
-.proof b{color:var(--pass);font-family:var(--display);font-size:18px;display:block}
-.proof span{font-size:14px;color:var(--slag)}
+.cell.zero{background:#EAF0FF;color:#1E3B8F}
+.cell.one{background:#DDF7EC;color:#0B7A51}
+.bars .row{display:grid;grid-template-columns:150px minmax(0,1fr) 56px;align-items:center;gap:12px;margin:12px 0;font-size:14px}
+.bars .track{height:12px;background:#EAF0FF;border-radius:6px;position:relative;overflow:hidden}
+.bars .fill{position:absolute;inset:0 auto 0 0;background:var(--grad);border-radius:6px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bars .gate{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);left:80%}
+.heat{display:grid;gap:4px;margin-top:6px;max-width:820px}
+.heat div{height:52px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:600}
+.heat .lab{background:none;font-size:12px;font-weight:400;color:var(--ink-2);height:auto;padding:4px;place-items:center start}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.seg button{all:unset;cursor:pointer;padding:7px 12px;font-size:13px;color:var(--ink-2)}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.proofs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.proof{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px}
+.proof b{color:var(--pass);font-family:var(--display);font-size:17px;display:block}
+.proof span{font-size:14px;color:var(--ink-2)}
 
-/* log + seeds + run */
-table.log{width:100%;border-collapse:collapse;font-size:14.5px}
-table.log th{text-align:left;font-weight:600;color:var(--slag);padding:10px;border-bottom:1px solid var(--line)}
-table.log td{padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.log{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card)}
+table.log th{text-align:left;font-weight:600;color:var(--ink-2);padding:12px;border-bottom:1px solid var(--rule)}
+table.log td{padding:14px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
 table.log td:nth-child(3){color:var(--fail);white-space:nowrap}
-.seeds{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.seedcol{border:1px solid var(--line);border-radius:12px;padding:16px}
+.seeds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.seedcol{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px}
 .seedcol h3{font-size:15px;margin-bottom:10px}
 .kv{font-size:13px;margin:6px 0}
-.kv .diff{color:var(--molten)}
+.kv .diff{color:var(--amber-2);font-weight:600}
 .cmds{display:grid;gap:12px}
-.cmd{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#0F1621;border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.cmd{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--navy);color:#DCE6FF;border-radius:12px;padding:12px 16px}
 .cmd code{font:13.5px var(--code);overflow-x:auto;white-space:nowrap}
-.cmd small{display:block;color:var(--slag);font-family:var(--body);font-size:12.5px;margin-bottom:4px}
-.copy{all:unset;cursor:pointer;font-size:13px;color:var(--molten);flex:none}
-footer{padding:48px 0 80px;color:var(--slag);font-size:14px;border-top:1px solid var(--line)}
+.cmd small{display:block;color:#9FB0DA;font-family:var(--body);font-size:12.5px;margin-bottom:4px}
+.copy{all:unset;cursor:pointer;font-size:13px;color:var(--amber);flex:none;padding:8px}
+footer{padding:44px 0 72px;color:#9FB0DA;font-size:14px;background:var(--navy);position:relative}
+footer::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad)}
+footer code{color:#DCE6FF}
 
 @media (max-width:980px){
-  .stages{grid-template-columns:repeat(2,1fr);row-gap:10px}
-  .explorer,.evgrid{grid-template-columns:1fr}
+  .stages{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}
+  .explorer,.evgrid{grid-template-columns:minmax(0,1fr)}
   .tlist{position:static;flex-direction:row;overflow-x:auto}
   .tlist button{min-width:200px}
-  .seeds,.proofs{grid-template-columns:1fr 1fr}
+  .seeds,.proofs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .assay{grid-template-columns:repeat(2,auto)}
+  .scroll-x{overflow-x:auto}
 }
-@media (max-width:720px){#tags{display:none}#forge{opacity:.4}#hero::after{background:rgba(18,26,38,.55)}}
-@media (prefers-reduced-motion:reduce){.flow{animation:none}.bars .fill{transition:none}html{scroll-behavior:auto}}
+@media (max-width:720px){#tags{display:none}#forge{opacity:.45}#hero .scrim{background:rgba(8,18,48,.6)}.seeds,.proofs{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <header id="hero">
-  <canvas id="forge" aria-label="3D view: the molten core is the factory, five ingots are the generated tasks, and the outer ring of points is the 2,434 regression tests every task must keep green"></canvas>
+  <canvas id="forge" aria-label="3D view: the engine core is the factory, five amber nodes are the generated tasks, and the blue shell of points is the 2,434 regression tests every task must keep green"></canvas>
+  <div class="scrim"></div>
   <div id="tags" aria-hidden="true"></div>
   <div class="wrap hero-copy">
-    <div class="brand">SpecForge</div>
-    <h1>Feature tasks, <span class="cast">cast and proven.</span></h1>
+    <div class="brand"><i></i>SpecForge, a coding-task factory for the Innodata AI Hackathon</div>
+    <h1>An engine that builds the tests <span class="grad">AI coders must pass.</span></h1>
     <p>A factory that reads <strong id="h-repo"></strong> at release <span id="h-tag"></span> and ships Harbor 0.25 task packages. Every one has passed nop, oracle, full regression and mutation gates before you see it.</p>
     <div class="assay" id="assay"></div>
     <div class="cta" style="margin-top:34px">
       <a class="btn primary" href="#tasks">Inspect the five tasks</a>
       <a class="btn" href="#evidence">See the evidence</a>
     </div>
-    <div class="hint">Drag to orbit. Click an ingot to open its task.</div>
+    <div class="hint">Drag to orbit the engine. Click an amber task node to open it.</div>
   </div>
 </header>
 
 <main>
 <section id="pipeline"><div class="wrap">
-  <h2>How a task is forged</h2>
+  <h2>How a task is built and proven</h2>
   <p class="lede">One command runs six stages. Spec, reference patch and tests are rendered from one parameter set, so they cannot disagree. Times below are from the reported run.</p>
   <div class="stages" id="stages"><div class="flow"></div></div>
 </div></section>
@@ -214,7 +218,7 @@ footer{padding:48px 0 80px;color:var(--slag);font-size:14px;border-top:1px solid
 <section id="gate"><div class="wrap">
   <h2>What the gate rejected</h2>
   <p class="lede">The first end-to-end run accepted one task out of five. Every fix below went into a blueprint or the pipeline, never into a generated file.</p>
-  <table class="log" id="log"></table>
+  <div class="scroll-x"><table class="log" id="log"></table></div>
 </div></section>
 
 <section id="seeds"><div class="wrap">
@@ -335,7 +339,7 @@ function heat() {
   $('#heat').style.gridTemplateColumns = `120px repeat(${n}, 1fr)`;
   let h = '<div class="lab"></div>' + ids.map(i => `<div class="lab">${esc(short(i))}</div>`).join('');
   ids.forEach(a => { h += `<div class="lab">${esc(short(a))}</div>` + ids.map(b => { const v = val(a, b);
-    const bg = a === b ? 'var(--steel-3)' : `rgba(255,${Math.round(181 - v * 120)},71,${.12 + v * 1.4})`;
+    const bg = a === b ? '#E7ECF7' : `rgba(255,${Math.round(181 - v * 120)},71,${.12 + v * 1.4})`;
     return `<div style="background:${bg}" title="${esc(short(a))} vs ${esc(short(b))}: ${v.toFixed(3)}">${v.toFixed(2)}</div>`; }).join(''); });
   $('#heat').innerHTML = h;
   $('#seg').innerHTML = kinds.map(([k, l]) => `<button aria-pressed="${k === kind}" data-k="${k}">${l} (max ${D.variation[k].max.toFixed(2)})</button>`).join('');
@@ -381,131 +385,143 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const D = window.SF, canvas = document.getElementById('forge');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.setClearColor(0x000000, 0);
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x121A26);
-scene.fog = new THREE.FogExp2(0x121A26, 0.035);
 const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-camera.position.set(0, 2.2, 11.5);
+camera.position.set(0, 1.6, 12);
 const controls = new OrbitControls(camera, canvas);
 controls.enableZoom = false; controls.enablePan = false; controls.enableDamping = true;
-controls.autoRotate = !still; controls.autoRotateSpeed = 0.35;
-controls.minPolarAngle = 0.9; controls.maxPolarAngle = 2.0;
+controls.autoRotate = !still; controls.autoRotateSpeed = 0.45;
 
 const group = new THREE.Group(); scene.add(group);
+const BLUE = new THREE.Color(0x2D6BFF), CYAN = new THREE.Color(0x4CC3FF), AMBER = new THREE.Color(0xFF9A2E);
 
-// molten core: displaced icosahedron, colour follows displacement
+// engine core: a wire icosahedron cage around a pulsing inner sphere
+const cage = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.35, 1)),
+  new THREE.LineBasicMaterial({ color: CYAN, transparent: true, opacity: 0.85 }));
+group.add(cage);
+const cage2 = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(0.95, 0)),
+  new THREE.LineBasicMaterial({ color: AMBER, transparent: true, opacity: 0.9 }));
+group.add(cage2);
 const coreMat = new THREE.ShaderMaterial({
-  uniforms: { t: { value: 0 } },
-  vertexShader: `uniform float t; varying float vD; varying vec3 vN;
-    float n(vec3 p){ return sin(p.x*3.1+t*1.3)*sin(p.y*2.7+t*0.9)*sin(p.z*3.3+t*1.1)
-      + 0.5*sin(p.x*6.3-t*1.7)*sin(p.y*5.9+t*1.4)*sin(p.z*6.7-t); }
-    void main(){ vN = normal; float d = n(position*1.1); vD = d;
-      vec3 p = position + normal * d * 0.16; gl_Position = projectionMatrix*modelViewMatrix*vec4(p,1.0); }`,
-  fragmentShader: `varying float vD; varying vec3 vN;
-    void main(){ float k = clamp(vD*0.6+0.5,0.0,1.0);
-      vec3 ember = vec3(0.78,0.16,0.07), molten = vec3(1.0,0.42,0.1), white = vec3(1.0,0.84,0.45);
-      vec3 c = mix(ember, molten, smoothstep(0.0,0.55,k)); c = mix(c, white, smoothstep(0.6,1.0,k));
-      gl_FragColor = vec4(c*1.15,1.0); }`
+  uniforms: { t: { value: 0 } }, transparent: true,
+  vertexShader: `varying vec3 vN; varying vec3 vP; void main(){ vN = normalize(normalMatrix*normal); vP = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+  fragmentShader: `uniform float t; varying vec3 vN; varying vec3 vP;
+    void main(){ float rim = pow(1.0-abs(vN.z),2.0); float band = 0.5+0.5*sin(vP.y*9.0 - t*3.0);
+      vec3 c = mix(vec3(0.18,0.42,1.0), vec3(1.0,0.6,0.18), band*0.55);
+      gl_FragColor = vec4(c*(0.55+rim*1.6), 0.95); }`
 });
-const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.25, 48), coreMat);
+const core = new THREE.Mesh(new THREE.SphereGeometry(0.62, 48, 48), coreMat);
 group.add(core);
-const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(1.75, 2),
-  new THREE.MeshBasicMaterial({ color: 0xFFB547, wireframe: true, transparent: true, opacity: 0.12 }));
+
+// regression shell: one node per existing test, on a Fibonacci sphere
+const N = D.baseline, R = 4.1, pts = [];
+const pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+for (let i = 0; i < N; i++) {
+  const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * 2.399963;
+  const p = new THREE.Vector3(Math.cos(th) * r, y, Math.sin(th) * r).multiplyScalar(R);
+  pts.push(p); pos.set([p.x, p.y, p.z], i * 3);
+  const c = BLUE.clone().lerp(CYAN, Math.random() * 0.7);
+  col.set([c.r, c.g, c.b], i * 3);
+}
+const shellGeo = new THREE.BufferGeometry();
+shellGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+shellGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+const shell = new THREE.Points(shellGeo, new THREE.PointsMaterial({ size: 0.055, vertexColors: true, transparent: true, opacity: 0.9 }));
 group.add(shell);
 
-scene.add(new THREE.AmbientLight(0x8899bb, 0.5));
-const glow = new THREE.PointLight(0xFF7A1A, 60, 20); scene.add(glow);
-const rim = new THREE.DirectionalLight(0x9fb7ff, 1.2); rim.position.set(-5, 6, -4); scene.add(rim);
-
-// regression ring: one point per existing test that guards every task
-const N = D.baseline, pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
-for (let i = 0; i < N; i++) {
-  const a = (i / N) * Math.PI * 2 * 7.0 + Math.random() * 0.02, r = 4.9 + (Math.random() - 0.5) * 0.8;
-  const ring = Math.floor(i / (N / 7));
-  pos[i * 3] = Math.cos(a / 7) * r; pos[i * 3 + 2] = Math.sin(a / 7) * r;
-  pos[i * 3 + 1] = (ring - 3) * 0.09 + (Math.random() - 0.5) * 0.12;
-  const g = 0.55 + Math.random() * 0.45; col[i * 3] = 0.24 * g; col[i * 3 + 1] = 0.86 * g; col[i * 3 + 2] = 0.59 * g;
+// sparse network links between neighbouring shell nodes (the event's network motif)
+const linkPos = [];
+for (let i = 0; i < N; i += 3) {
+  const a = pts[i], b = pts[(i + 21) % N], c = pts[(i + 34) % N];
+  if (a.distanceTo(b) < 0.9) linkPos.push(a.x, a.y, a.z, b.x, b.y, b.z);
+  if (a.distanceTo(c) < 0.9) linkPos.push(a.x, a.y, a.z, c.x, c.y, c.z);
 }
-const ringGeo = new THREE.BufferGeometry();
-ringGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-ringGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-const ringPts = new THREE.Points(ringGeo, new THREE.PointsMaterial({ size: 0.045, vertexColors: true, transparent: true, opacity: 0.85 }));
-ringPts.rotation.x = 0.28; group.add(ringPts);
+const linkGeo = new THREE.BufferGeometry(); linkGeo.setAttribute('position', new THREE.Float32BufferAttribute(linkPos, 3));
+group.add(new THREE.LineSegments(linkGeo, new THREE.LineBasicMaterial({ color: BLUE, transparent: true, opacity: 0.16 })));
 
-// sparks rising off the core
-const S = 260, sp = new Float32Array(S * 3), sv = [];
-for (let i = 0; i < S; i++) { sv.push(Math.random()); }
-const sparkGeo = new THREE.BufferGeometry(); sparkGeo.setAttribute('position', new THREE.BufferAttribute(sp, 3));
-const sparks = new THREE.Points(sparkGeo, new THREE.PointsMaterial({ size: 0.06, color: 0xFFC46B, transparent: true, opacity: 0.9 }));
-group.add(sparks);
-
-// five ingots: the generated tasks, orbiting on a tilted plane
-const ingots = [], tagBox = document.getElementById('tags');
+// five task nodes orbiting between core and shell, wired to the core
+const tasks = [], tagBox = document.getElementById('tags');
+const spokeGeo = new THREE.BufferGeometry(); spokeGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(D.tasks.length * 6), 3));
+const spokes = new THREE.LineSegments(spokeGeo, new THREE.LineBasicMaterial({ color: AMBER, transparent: true, opacity: 0.55 }));
+group.add(spokes);
 D.tasks.forEach((t, i) => {
-  const m = new THREE.Mesh(new RoundedBoxGeometry(0.95, 0.42, 0.5, 4, 0.08),
-    new THREE.MeshStandardMaterial({ color: 0xB9C2CF, metalness: 0.95, roughness: 0.28, emissive: 0xFF6A1A, emissiveIntensity: 0.18 }));
-  m.userData = { i, phase: (i / D.tasks.length) * Math.PI * 2 };
-  group.add(m); ingots.push(m);
+  const m = new THREE.Mesh(new THREE.SphereGeometry(0.26, 32, 32), new THREE.MeshBasicMaterial({ color: AMBER }));
+  const halo = new THREE.Mesh(new THREE.RingGeometry(0.36, 0.42, 48), new THREE.MeshBasicMaterial({ color: AMBER, transparent: true, opacity: 0.5, side: THREE.DoubleSide }));
+  m.add(halo);
+  m.userData = { i, phase: (i / D.tasks.length) * Math.PI * 2, tilt: (i % 2 ? 1 : -1) * (0.35 + i * 0.08), halo };
+  group.add(m); tasks.push(m);
   const tag = document.createElement('div'); tag.className = 'tag';
-  tag.textContent = t.task_id.replace(/^click-/, '').replace(/-s\d+$/, '') + ' · ' + t.fail_to_pass + ' tests';
+  tag.textContent = t.task_id.replace(/^click-/, '').replace(/-s\d+$/, '') + ', ' + t.fail_to_pass + ' tests';
   tag.onclick = () => window.SFShowTask && window.SFShowTask(i, true);
   tagBox.appendChild(tag); m.userData.tag = tag;
 });
 
+// test pulses: packets travel from a task node out to a regression node and back
+const P = 90, pulsePos = new Float32Array(P * 3);
+const pulseGeo = new THREE.BufferGeometry(); pulseGeo.setAttribute('position', new THREE.BufferAttribute(pulsePos, 3));
+const pulses = new THREE.Points(pulseGeo, new THREE.PointsMaterial({ size: 0.11, color: 0xFFD08A, transparent: true, opacity: 0.95 }));
+group.add(pulses);
+const routes = Array.from({ length: P }, (_, k) => ({ task: k % D.tasks.length, target: pts[(k * 977) % N], off: Math.random() }));
+
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.55, 0.5, 0.72);
-composer.addPass(bloom); composer.addPass(new OutputPass());
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), 0.85, 0.6, 0.15));
+composer.addPass(new OutputPass());
 
 function size() {
   const w = canvas.clientWidth, h = canvas.clientHeight;
   renderer.setSize(w, h, false); composer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
-  group.position.x = w > 980 ? 3.9 : 0; group.position.y = w > 980 ? 0.2 : -2.2; group.scale.setScalar(w > 980 ? 0.82 : 0.62);
+  group.position.x = w > 980 ? 3.7 : 0; group.position.y = w > 980 ? 0.1 : -2.4; group.scale.setScalar(w > 980 ? 0.92 : 0.6);
 }
 addEventListener('resize', size); size();
 
 const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let hover = -1;
 canvas.addEventListener('pointermove', e => {
   const r = canvas.getBoundingClientRect(); ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-  ray.setFromCamera(ptr, camera); const hit = ray.intersectObjects(ingots)[0];
+  ray.setFromCamera(ptr, camera); const hit = ray.intersectObjects(tasks, false)[0];
   hover = hit ? hit.object.userData.i : -1; canvas.style.cursor = hit ? 'pointer' : 'grab';
 });
 canvas.addEventListener('click', () => { if (hover >= 0 && window.SFShowTask) window.SFShowTask(hover, true); });
 
-const clock = new THREE.Clock(), v = new THREE.Vector3();
+const clock = new THREE.Clock(), v = new THREE.Vector3(), tmp = new THREE.Vector3();
 function frame() {
-  const t = still ? 2.0 : clock.getElapsedTime();
+  const t = still ? 3.0 : clock.getElapsedTime();
   coreMat.uniforms.t.value = t;
-  core.rotation.y = t * 0.15; shell.rotation.y = -t * 0.08; shell.rotation.x = t * 0.05;
-  ringPts.rotation.y = t * 0.03;
-  glow.intensity = 55 + Math.sin(t * 2.3) * 8;
-  ingots.forEach(m => {
-    const a = m.userData.phase + t * 0.22, r = 3.1;
-    m.position.set(Math.cos(a) * r, Math.sin(a * 1.0) * 0.55, Math.sin(a) * r);
-    m.rotation.set(t * 0.3 + m.userData.i, a, 0.2);
-    const on = m.userData.i === hover; m.material.emissiveIntensity += ((on ? 0.9 : 0.18) - m.material.emissiveIntensity) * 0.15;
+  cage.rotation.set(t * 0.12, t * 0.18, 0); cage2.rotation.set(-t * 0.2, -t * 0.1, t * 0.05);
+  core.scale.setScalar(1 + Math.sin(t * 2.2) * 0.05);
+  shell.rotation.y = t * 0.02;
+  const sp = spokeGeo.attributes.position, r2 = canvas.getBoundingClientRect();
+  tasks.forEach((m, i) => {
+    const a = m.userData.phase + t * 0.25, rad = 2.6;
+    m.position.set(Math.cos(a) * rad, Math.sin(a + m.userData.tilt) * 0.9, Math.sin(a) * rad);
+    m.userData.halo.lookAt(camera.position);
+    const on = i === hover; m.scale.setScalar(on ? 1.35 : 1 + Math.sin(t * 3 + i) * 0.06);
+    sp.setXYZ(i * 2, 0, 0, 0); sp.setXYZ(i * 2 + 1, m.position.x, m.position.y, m.position.z);
     v.copy(m.position).applyMatrix4(group.matrixWorld).project(camera);
-    const tag = m.userData.tag, r2 = canvas.getBoundingClientRect();
+    const tag = m.userData.tag;
     tag.style.left = ((v.x + 1) / 2) * r2.width + 'px'; tag.style.top = ((1 - v.y) / 2) * r2.height + 'px';
-    const front = m.position.z > -0.6 || m.userData.i === hover; tag.style.opacity = v.z < 1 && front ? 1 : 0; tag.style.pointerEvents = front ? 'auto' : 'none';
+    tmp.copy(m.position).applyMatrix4(group.matrixWorld);
+    const front = tmp.z > -0.5 || on; tag.style.opacity = front ? 1 : 0; tag.style.pointerEvents = front ? 'auto' : 'none';
+    tag.classList.toggle('on', on);
   });
-  const p = sparkGeo.attributes.position;
-  for (let i = 0; i < S; i++) {
-    const k = (sv[i] + t * 0.12 * (0.5 + (i % 7) / 7)) % 1, a = i * 2.399;
-    p.setXYZ(i, Math.cos(a) * (1.1 + k * 1.4), -0.4 + k * 4.2, Math.sin(a) * (1.1 + k * 1.4));
-  }
-  p.needsUpdate = true; sparks.material.opacity = 0.9;
+  sp.needsUpdate = true;
+  const pp = pulseGeo.attributes.position;
+  routes.forEach((r, k) => {
+    const f = (r.off + t * 0.35) % 1, from = tasks[r.task].position, k2 = f < 0.5 ? f * 2 : 2 - f * 2;
+    pp.setXYZ(k, from.x + (r.target.x - from.x) * k2, from.y + (r.target.y - from.y) * k2, from.z + (r.target.z - from.z) * k2);
+  });
+  pp.needsUpdate = true;
   controls.update(); composer.render();
   if (!still) requestAnimationFrame(frame);
 }
 frame();
+
 </script>
 </body>
 </html>
