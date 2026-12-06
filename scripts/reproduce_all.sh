@@ -20,4 +20,5 @@ fi
 (for t in tasks/*/; do find "$t" -type f | sort | xargs sha256sum; done) > evidence/task_sha256.txt
 harbor lint tasks/*/ > evidence/harbor_lint.txt 2>&1; echo "harbor lint exit=$?" >> evidence/harbor_lint.txt
 if [ "$(id -u)" = 0 ]; then PATH=$(dirname "$PY"):$PATH bash scripts/contract_check.sh tasks evidence/contract > evidence/contract.log 2>&1; fi
+$PY scripts/build_site.py
 echo REPRODUCE_DONE

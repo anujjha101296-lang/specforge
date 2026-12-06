@@ -36,6 +36,8 @@ SpecForge treats a task as **one parametric object**. The spec, the reference im
 | Fresh batch from a different seed (same families, different knobs) | `runs/seed2/` |
 | Repository map (AST index, baseline, applicability of every blueprint) | `evidence/repo_map.json` |
 | Failure log: what the gate rejected during development and how it was fixed | `docs/FAILURE_LOG.md` |
+| **SpecForge Console**: interactive 3D site built from the evidence (task explorer with spec/diff/tests, grading matrix, mutation, variation heatmap, gate log, seed comparison) | `site/index.html` (rebuild: `python scripts/build_site.py`) |
+| The engineering prompt this submission was built against (rubric → targets) | `docs/MASTER_PROMPT.md` |
 
 ## Final results
 
@@ -173,6 +175,9 @@ PY=.venv/bin/python bash scripts/reproduce_all.sh   # full evidence set incl. re
 - `slides/SpecForge_Track1.pptx`: 5 slides (problem → pipeline → tasks → evidence → findings).
 - `demo/SpecForge_demo.mp4`: a 74 s end-to-end walkthrough rendered from the real terminal output of this run (catalog, one-command run, a task spec, package layout, grading matrix, red-team, reproducibility and fresh variants).
 - `docs/DEMO_SCRIPT.md`: the 5-minute live demo plan.
+- `site/index.html`: the SpecForge Console. Open it in a browser; it needs internet access for Three.js and fonts from jsDelivr.
+  - The hero is a WebGL scene (Three.js with bloom) that encodes the real run: the molten core is the factory, 5 clickable ingots are the tasks, and 2,434 points are the regression tests guarding every task.
+  - Every number is injected from `evidence/` by `scripts/build_site.py`; none is typed by hand.
 
 ## Team contributions
 
