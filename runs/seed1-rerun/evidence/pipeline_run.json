@@ -1,0 +1,244 @@
+{
+  "generator": "specforge 1.0.0",
+  "repo": "pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "release_tag": "8.5.1",
+  "seed": 1,
+  "started_utc": "2026-12-06T13:30:35Z",
+  "wall_seconds": 119.31,
+  "stage_seconds": {
+    "mine": 4.38,
+    "select": 0.0,
+    "synthesize": 0.24,
+    "validate": 114.67,
+    "package": 0.02
+  },
+  "cpu_seconds_children": 119.03,
+  "cpu_seconds_self": 0.31,
+  "peak_rss_mb_self": 29.7,
+  "llm_calls": 0,
+  "llm_tokens": 0,
+  "api_spend_usd": 0.0,
+  "tasks_generated": 5,
+  "tasks_accepted": 5,
+  "tasks": [
+    {
+      "task_id": "click-duration-type-s1",
+      "family": "duration-type",
+      "knobs": {
+        "bound_wording": "below-above",
+        "units": "ms-to-d"
+      },
+      "subsystem": "click/types.py",
+      "patch_lines_added": 112,
+      "files_touched": [
+        "src/click/__init__.py",
+        "src/click/types.py"
+      ],
+      "fail_to_pass": 30,
+      "pass_to_pass": 2434,
+      "checks": {
+        "oracle_reward_1": true,
+        "nop_reward_0": true,
+        "regressions_green_at_base": true,
+        "regressions_green_with_oracle": true,
+        "every_feature_test_fails_at_base": true,
+        "deterministic": true,
+        "mutation_score_ge_0_8": true,
+        "instruction_hides_tests": true
+      },
+      "accepted": true,
+      "oracle_rewards": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "nop_reward": 0.0,
+      "mutation": {},
+      "validate_seconds": 22.31
+    },
+    {
+      "task_id": "click-prompt-max-attempts-s1",
+      "family": "prompt-max-attempts",
+      "knobs": {
+        "count_mismatch": true
+      },
+      "subsystem": "click/termui.py (prompt loop) + click/core.py (Option.prompt_for_value)",
+      "patch_lines_added": 27,
+      "files_touched": [
+        "src/click/core.py",
+        "src/click/termui.py"
+      ],
+      "fail_to_pass": 9,
+      "pass_to_pass": 2435,
+      "checks": {
+        "oracle_reward_1": true,
+        "nop_reward_0": true,
+        "regressions_green_at_base": true,
+        "regressions_green_with_oracle": true,
+        "every_feature_test_fails_at_base": true,
+        "deterministic": true,
+        "mutation_score_ge_0_8": true,
+        "instruction_hides_tests": true
+      },
+      "accepted": true,
+      "oracle_rewards": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "nop_reward": 0.0,
+      "mutation": {},
+      "validate_seconds": 24.11
+    },
+    {
+      "task_id": "click-command-aliases-s1",
+      "family": "command-aliases",
+      "knobs": {
+        "style": "parens"
+      },
+      "subsystem": "click/core.py (Command, Group dispatch/help)",
+      "patch_lines_added": 69,
+      "files_touched": [
+        "src/click/core.py"
+      ],
+      "fail_to_pass": 13,
+      "pass_to_pass": 2434,
+      "checks": {
+        "oracle_reward_1": true,
+        "nop_reward_0": true,
+        "regressions_green_at_base": true,
+        "regressions_green_with_oracle": true,
+        "every_feature_test_fails_at_base": true,
+        "deterministic": true,
+        "mutation_score_ge_0_8": true,
+        "instruction_hides_tests": true
+      },
+      "accepted": true,
+      "oracle_rewards": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "nop_reward": 0.0,
+      "mutation": {},
+      "validate_seconds": 22.53
+    },
+    {
+      "task_id": "click-exclusive-options-s1",
+      "family": "exclusive-options",
+      "knobs": {
+        "envvar_counts": false
+      },
+      "subsystem": "click/core.py (Option, Command.parse_args)",
+      "patch_lines_added": 55,
+      "files_touched": [
+        "src/click/core.py"
+      ],
+      "fail_to_pass": 14,
+      "pass_to_pass": 2434,
+      "checks": {
+        "oracle_reward_1": true,
+        "nop_reward_0": true,
+        "regressions_green_at_base": true,
+        "regressions_green_with_oracle": true,
+        "every_feature_test_fails_at_base": true,
+        "deterministic": true,
+        "mutation_score_ge_0_8": true,
+        "instruction_hides_tests": true
+      },
+      "accepted": true,
+      "oracle_rewards": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "nop_reward": 0.0,
+      "mutation": {},
+      "validate_seconds": 22.99
+    },
+    {
+      "task_id": "click-help-examples-s1",
+      "family": "help-examples",
+      "knobs": {
+        "variant": "angle"
+      },
+      "subsystem": "click/core.py (Command help rendering) + click/formatting.py",
+      "patch_lines_added": 36,
+      "files_touched": [
+        "src/click/core.py"
+      ],
+      "fail_to_pass": 11,
+      "pass_to_pass": 2435,
+      "checks": {
+        "oracle_reward_1": true,
+        "nop_reward_0": true,
+        "regressions_green_at_base": true,
+        "regressions_green_with_oracle": true,
+        "every_feature_test_fails_at_base": true,
+        "deterministic": true,
+        "mutation_score_ge_0_8": true,
+        "instruction_hides_tests": true
+      },
+      "accepted": true,
+      "oracle_rewards": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "nop_reward": 0.0,
+      "mutation": {},
+      "validate_seconds": 22.73
+    }
+  ],
+  "variation": {
+    "instruction_cosine": {
+      "max": 0.324,
+      "mean": 0.23,
+      "pairs": {
+        "click-command-aliases-s1 | click-duration-type-s1": 0.193,
+        "click-command-aliases-s1 | click-exclusive-options-s1": 0.266,
+        "click-command-aliases-s1 | click-help-examples-s1": 0.324,
+        "click-command-aliases-s1 | click-prompt-max-attempts-s1": 0.207,
+        "click-duration-type-s1 | click-exclusive-options-s1": 0.206,
+        "click-duration-type-s1 | click-help-examples-s1": 0.175,
+        "click-duration-type-s1 | click-prompt-max-attempts-s1": 0.235,
+        "click-exclusive-options-s1 | click-help-examples-s1": 0.243,
+        "click-exclusive-options-s1 | click-prompt-max-attempts-s1": 0.261,
+        "click-help-examples-s1 | click-prompt-max-attempts-s1": 0.194
+      }
+    },
+    "patch_cosine": {
+      "max": 0.203,
+      "mean": 0.129,
+      "pairs": {
+        "click-command-aliases-s1 | click-duration-type-s1": 0.125,
+        "click-command-aliases-s1 | click-exclusive-options-s1": 0.17,
+        "click-command-aliases-s1 | click-help-examples-s1": 0.203,
+        "click-command-aliases-s1 | click-prompt-max-attempts-s1": 0.085,
+        "click-duration-type-s1 | click-exclusive-options-s1": 0.163,
+        "click-duration-type-s1 | click-help-examples-s1": 0.125,
+        "click-duration-type-s1 | click-prompt-max-attempts-s1": 0.11,
+        "click-exclusive-options-s1 | click-help-examples-s1": 0.17,
+        "click-exclusive-options-s1 | click-prompt-max-attempts-s1": 0.065,
+        "click-help-examples-s1 | click-prompt-max-attempts-s1": 0.07
+      }
+    },
+    "test_cosine": {
+      "max": 0.239,
+      "mean": 0.212,
+      "pairs": {
+        "click-command-aliases-s1 | click-duration-type-s1": 0.211,
+        "click-command-aliases-s1 | click-exclusive-options-s1": 0.239,
+        "click-command-aliases-s1 | click-help-examples-s1": 0.239,
+        "click-command-aliases-s1 | click-prompt-max-attempts-s1": 0.21,
+        "click-duration-type-s1 | click-exclusive-options-s1": 0.172,
+        "click-duration-type-s1 | click-help-examples-s1": 0.149,
+        "click-duration-type-s1 | click-prompt-max-attempts-s1": 0.221,
+        "click-exclusive-options-s1 | click-help-examples-s1": 0.207,
+        "click-exclusive-options-s1 | click-prompt-max-attempts-s1": 0.238,
+        "click-help-examples-s1 | click-prompt-max-attempts-s1": 0.23
+      }
+    }
+  }
+}

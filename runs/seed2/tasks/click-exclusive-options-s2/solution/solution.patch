@@ -1,0 +1,87 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..d6d5b90 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1384,6 +1384,8 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        self._check_exclusive_options(ctx)
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+@@ -1397,6 +1399,49 @@ class Command:
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _check_exclusive_options(self, ctx: Context) -> None:
++        """Fail if two options that exclude each other were both given
++        explicitly.
++        """
++        if ctx.resilient_parsing:
++            return
++
++        explicit = {ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT}
++        params = self.get_params(ctx)
++        by_name = {param.name: param for param in params if param.name}
++
++        for param in params:
++            names = getattr(param, "exclusive_with", ())
++
++            if not names or param.name is None:
++                continue
++
++            for other_name in names:
++                if other_name not in by_name:
++                    raise TypeError(
++                        f"{param.opts[0]!r} is declared exclusive with unknown"
++                        f" parameter {other_name!r}."
++                    )
++
++            if ctx.get_parameter_source(param.name) not in explicit:
++                continue
++
++            for other_name in names:
++                other = by_name[other_name]
++
++                if ctx.get_parameter_source(other_name) in explicit:
++                    if isinstance(other, Option):
++                        other_label = other.opts[0]
++                    else:
++                        other_label = other.human_readable_name
++
++                    raise UsageError(
++                        _(
++                            "Option {first!r} cannot be used together with {second!r}."
++                        ).format(first=param.opts[0], second=other_label),
++                        ctx=ctx,
++                    )
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+@@ -2999,6 +3044,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        exclusive_with: cabc.Sequence[str] | str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3028,6 +3074,15 @@ class Option(Parameter):
+         self.hide_input = hide_input
+         self.hidden = hidden
+ 
++        if exclusive_with is None:
++            exclusive_with = ()
++        elif isinstance(exclusive_with, str):
++            exclusive_with = (exclusive_with,)
++
++        #: Names of other parameters that may not be given together with
++        #: this option.
++        self.exclusive_with: tuple[str, ...] = tuple(exclusive_with)
++
+         # Phase 2: flag-kind inference.
+         self.is_flag, self._flag_needs_value = self._infer_flag_kind(
+             is_flag, flag_value

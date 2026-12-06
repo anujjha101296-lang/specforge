@@ -1,0 +1,70 @@
+{
+  "task_id": "click-prompt-max-attempts-s1",
+  "guard_tests": [
+    "tests/test_feature_prompt_max_attempts.py::test_unlimited_by_default"
+  ],
+  "oracle": {
+    "reward": 1.0,
+    "fail_to_pass_total": 9,
+    "fail_to_pass_passed": 9,
+    "pass_to_pass_total": 2435,
+    "pass_to_pass_failed": 0,
+    "failed_regressions": [],
+    "failed_features": [],
+    "anti_tamper": [
+      "git checkout cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 -- tests -> 0",
+      "git clean -fdqx -- tests -> 0"
+    ],
+    "pytest_log_sha256": "452ac297bb5ed09d556ff8315436d8de014a3ae6ea7e72699b7be3aeb935687c"
+  },
+  "oracle_rewards": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "deterministic": true,
+  "nop": {
+    "reward": 0.0,
+    "fail_to_pass_total": 9,
+    "fail_to_pass_passed": 0,
+    "pass_to_pass_total": 2435,
+    "pass_to_pass_failed": 0,
+    "failed_regressions": [],
+    "failed_features": [
+      "tests/test_feature_prompt_max_attempts.py::test_aborts_after_max_attempts",
+      "tests/test_feature_prompt_max_attempts.py::test_confirmation_mismatch_counts",
+      "tests/test_feature_prompt_max_attempts.py::test_empty_input_is_not_an_attempt",
+      "tests/test_feature_prompt_max_attempts.py::test_invalid_max_attempts[-1]",
+      "tests/test_feature_prompt_max_attempts.py::test_invalid_max_attempts[0]",
+      "tests/test_feature_prompt_max_attempts.py::test_message_goes_to_stderr_when_err",
+      "tests/test_feature_prompt_max_attempts.py::test_option_prompt_max_attempts",
+      "tests/test_feature_prompt_max_attempts.py::test_single_attempt",
+      "tests/test_feature_prompt_max_attempts.py::test_success_before_limit"
+    ],
+    "anti_tamper": [
+      "git checkout cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 -- tests -> 0",
+      "git clean -fdqx -- tests -> 0"
+    ],
+    "pytest_log_sha256": "90c12ad64f7e023855fab58bdf2af89ef53a2e09f9116422da23959518f057ec"
+  },
+  "f2p_passing_at_base": [],
+  "mutation": {
+    "candidates": 12,
+    "run": 12,
+    "killed": 12,
+    "score": 1.0,
+    "survivors": []
+  },
+  "checks": {
+    "oracle_reward_1": true,
+    "nop_reward_0": true,
+    "regressions_green_at_base": true,
+    "regressions_green_with_oracle": true,
+    "every_feature_test_fails_at_base": true,
+    "deterministic": true,
+    "mutation_score_ge_0_8": true,
+    "instruction_hides_tests": true
+  },
+  "accepted": true,
+  "seconds": 25.71
+}

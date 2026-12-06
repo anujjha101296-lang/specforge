@@ -1,0 +1,13 @@
+[
+ "tests/test_feature_help_examples.py::test_description_less_example_and_braces",
+ "tests/test_feature_help_examples.py::test_examples_attribute_is_normalised",
+ "tests/test_feature_help_examples.py::test_format_examples_method",
+ "tests/test_feature_help_examples.py::test_golden_help_output",
+ "tests/test_feature_help_examples.py::test_group_section_after_commands_and_prog_is_command_path",
+ "tests/test_feature_help_examples.py::test_invalid_examples_raise_type_error[bad0]",
+ "tests/test_feature_help_examples.py::test_invalid_examples_raise_type_error[bad1]",
+ "tests/test_feature_help_examples.py::test_invalid_examples_raise_type_error[bad2]",
+ "tests/test_feature_help_examples.py::test_invalid_examples_raise_type_error[bad3]",
+ "tests/test_feature_help_examples.py::test_invalid_examples_raise_type_error[bad4]",
+ "tests/test_feature_help_examples.py::test_section_sits_between_options_and_epilog"
+]

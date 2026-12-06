@@ -1,0 +1,23 @@
+{
+  "reward": 0.0,
+  "fail_to_pass_total": 9,
+  "fail_to_pass_passed": 0,
+  "pass_to_pass_total": 2435,
+  "pass_to_pass_failed": 0,
+  "failed_regressions": [],
+  "failed_features": [
+    "tests/test_feature_prompt_max_attempts.py::test_aborts_after_max_attempts",
+    "tests/test_feature_prompt_max_attempts.py::test_confirmation_mismatch_counts",
+    "tests/test_feature_prompt_max_attempts.py::test_empty_input_is_not_an_attempt",
+    "tests/test_feature_prompt_max_attempts.py::test_invalid_max_attempts[-1]",
+    "tests/test_feature_prompt_max_attempts.py::test_invalid_max_attempts[0]",
+    "tests/test_feature_prompt_max_attempts.py::test_message_goes_to_stderr_when_err",
+    "tests/test_feature_prompt_max_attempts.py::test_option_prompt_max_attempts",
+    "tests/test_feature_prompt_max_attempts.py::test_single_attempt",
+    "tests/test_feature_prompt_max_attempts.py::test_success_before_limit"
+  ],
+  "anti_tamper": [
+    "git checkout cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 -- tests -> 0",
+    "git clean -fdqx -- tests -> 0"
+  ]
+}

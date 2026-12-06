@@ -1,0 +1,9 @@
+[specforge] mined pallets/click@8.5.1: 2434 passing tests, 5/5 blueprints applicable
+[specforge] selected: click-duration-type-s1 {'bound_wording': 'below-above', 'units': 'ms-to-d'}, click-prompt-max-attempts-s1 {'count_mismatch': True}, click-command-aliases-s1 {'style': 'parens'}, click-exclusive-options-s1 {'envvar_counts': False}, click-help-examples-s1 {'variant': 'angle'}
+[specforge] click-duration-type-s1: oracle=[1.0, 1.0, 1.0] nop=0.0 f2p=30 p2p=2434 mutation=0.941 accepted=True
+[specforge] click-prompt-max-attempts-s1: oracle=[1.0, 1.0, 1.0] nop=0.0 f2p=9 p2p=2435 mutation=1.0 accepted=True
+[specforge] click-command-aliases-s1: oracle=[1.0, 1.0, 1.0] nop=0.0 f2p=13 p2p=2434 mutation=1.0 accepted=True
+[specforge] click-exclusive-options-s1: oracle=[1.0, 1.0, 1.0] nop=0.0 f2p=14 p2p=2434 mutation=0.833 accepted=True
+[specforge] click-help-examples-s1: oracle=[1.0, 1.0, 1.0] nop=0.0 f2p=11 p2p=2435 mutation=1.0 accepted=True
+[specforge] accepted 5/5 tasks -> tasks
+[specforge] instruction cosine max=0.324 patch cosine max=0.203

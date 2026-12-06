@@ -1,0 +1,88 @@
+{
+  "task_id": "click-exclusive-options-s1",
+  "guard_tests": [],
+  "oracle": {
+    "reward": 1.0,
+    "fail_to_pass_total": 14,
+    "fail_to_pass_passed": 14,
+    "pass_to_pass_total": 2434,
+    "pass_to_pass_failed": 0,
+    "failed_regressions": [],
+    "failed_features": [],
+    "anti_tamper": [
+      "git checkout cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 -- tests -> 0",
+      "git clean -fdqx -- tests -> 0"
+    ],
+    "pytest_log_sha256": "5407b48b9b82fe1bea0c45d3684762d10ebbb065e1b0fbf3df79c7469007da39"
+  },
+  "oracle_rewards": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "deterministic": true,
+  "nop": {
+    "reward": 0.0,
+    "fail_to_pass_total": 14,
+    "fail_to_pass_passed": 0,
+    "pass_to_pass_total": 2434,
+    "pass_to_pass_failed": 0,
+    "failed_regressions": [],
+    "failed_features": [
+      "tests/test_feature_exclusive_options.py::test_argument_uses_human_readable_name",
+      "tests/test_feature_exclusive_options.py::test_both_given_is_usage_error",
+      "tests/test_feature_exclusive_options.py::test_both_sides_declared_reports_first_listed_option",
+      "tests/test_feature_exclusive_options.py::test_declared_only_on_other_side",
+      "tests/test_feature_exclusive_options.py::test_defaults_and_default_map_do_not_count",
+      "tests/test_feature_exclusive_options.py::test_environment_variable_source",
+      "tests/test_feature_exclusive_options.py::test_first_conflict_in_declared_order_is_reported",
+      "tests/test_feature_exclusive_options.py::test_non_explicit_declaring_option_does_not_trigger",
+      "tests/test_feature_exclusive_options.py::test_order_on_command_line_does_not_matter",
+      "tests/test_feature_exclusive_options.py::test_other_option_uses_first_declared_flag",
+      "tests/test_feature_exclusive_options.py::test_resilient_parsing_skips_check",
+      "tests/test_feature_exclusive_options.py::test_single_option_is_fine",
+      "tests/test_feature_exclusive_options.py::test_string_and_sequence_forms_are_normalised",
+      "tests/test_feature_exclusive_options.py::test_unknown_name_raises_type_error"
+    ],
+    "anti_tamper": [
+      "git checkout cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 -- tests -> 0",
+      "git clean -fdqx -- tests -> 0"
+    ],
+    "pytest_log_sha256": "3c654e16c6295bd350030bf429a5752f9e45e16d61ef2edc3d55b8987cc4a285"
+  },
+  "f2p_passing_at_base": [],
+  "mutation": {
+    "candidates": 20,
+    "run": 12,
+    "killed": 10,
+    "score": 0.833,
+    "survivors": [
+      {
+        "file": "src/click/core.py",
+        "line": 1416,
+        "op": "or -> and",
+        "code": "if not names and param.name is None:",
+        "killed": false
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1417,
+        "op": "continue -> pass",
+        "code": "pass",
+        "killed": false
+      }
+    ]
+  },
+  "checks": {
+    "oracle_reward_1": true,
+    "nop_reward_0": true,
+    "regressions_green_at_base": true,
+    "regressions_green_with_oracle": true,
+    "every_feature_test_fails_at_base": true,
+    "deterministic": true,
+    "mutation_score_ge_0_8": true,
+    "instruction_hides_tests": true
+  },
+  "accepted": true,
+  "seconds": 27.47
+}

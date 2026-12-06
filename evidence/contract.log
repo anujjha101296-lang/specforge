@@ -1,0 +1,10 @@
+click-command-aliases-s1,nop,0.0
+click-command-aliases-s1,oracle,1.0
+click-duration-type-s1,nop,0.0
+click-duration-type-s1,oracle,1.0
+click-exclusive-options-s1,nop,0.0
+click-exclusive-options-s1,oracle,1.0
+click-help-examples-s1,nop,0.0
+click-help-examples-s1,oracle,1.0
+click-prompt-max-attempts-s1,nop,0.0
+click-prompt-max-attempts-s1,oracle,1.0

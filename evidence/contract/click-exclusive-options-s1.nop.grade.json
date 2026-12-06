@@ -1,0 +1,28 @@
+{
+  "reward": 0.0,
+  "fail_to_pass_total": 14,
+  "fail_to_pass_passed": 0,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 0,
+  "failed_regressions": [],
+  "failed_features": [
+    "tests/test_feature_exclusive_options.py::test_argument_uses_human_readable_name",
+    "tests/test_feature_exclusive_options.py::test_both_given_is_usage_error",
+    "tests/test_feature_exclusive_options.py::test_both_sides_declared_reports_first_listed_option",
+    "tests/test_feature_exclusive_options.py::test_declared_only_on_other_side",
+    "tests/test_feature_exclusive_options.py::test_defaults_and_default_map_do_not_count",
+    "tests/test_feature_exclusive_options.py::test_environment_variable_source",
+    "tests/test_feature_exclusive_options.py::test_first_conflict_in_declared_order_is_reported",
+    "tests/test_feature_exclusive_options.py::test_non_explicit_declaring_option_does_not_trigger",
+    "tests/test_feature_exclusive_options.py::test_order_on_command_line_does_not_matter",
+    "tests/test_feature_exclusive_options.py::test_other_option_uses_first_declared_flag",
+    "tests/test_feature_exclusive_options.py::test_resilient_parsing_skips_check",
+    "tests/test_feature_exclusive_options.py::test_single_option_is_fine",
+    "tests/test_feature_exclusive_options.py::test_string_and_sequence_forms_are_normalised",
+    "tests/test_feature_exclusive_options.py::test_unknown_name_raises_type_error"
+  ],
+  "anti_tamper": [
+    "git checkout cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 -- tests -> 0",
+    "git clean -fdqx -- tests -> 0"
+  ]
+}

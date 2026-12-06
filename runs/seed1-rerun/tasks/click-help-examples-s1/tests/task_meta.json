@@ -1,0 +1,12 @@
+{
+ "task_id": "click-help-examples-s1",
+ "repo": "pallets/click",
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "release_tag": "8.5.1",
+ "family": "help-examples",
+ "knobs": {
+  "variant": "angle"
+ },
+ "seed": 1,
+ "test_file": "test_feature_help_examples.py"
+}

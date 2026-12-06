@@ -1,0 +1,72 @@
+{
+  "task_id": "click-command-aliases-s2",
+  "guard_tests": [],
+  "oracle": {
+    "reward": 1.0,
+    "fail_to_pass_total": 13,
+    "fail_to_pass_passed": 13,
+    "pass_to_pass_total": 2434,
+    "pass_to_pass_failed": 0,
+    "failed_regressions": [],
+    "failed_features": [],
+    "anti_tamper": [
+      "git checkout cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 -- tests -> 0",
+      "git clean -fdqx -- tests -> 0"
+    ],
+    "pytest_log_sha256": "d7ae868874123db51c965ad1e9eb3191f9eaeef97bce77e4566402efa3c500ec"
+  },
+  "oracle_rewards": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "deterministic": true,
+  "nop": {
+    "reward": 0.0,
+    "fail_to_pass_total": 13,
+    "fail_to_pass_passed": 0,
+    "pass_to_pass_total": 2434,
+    "pass_to_pass_failed": 0,
+    "failed_regressions": [],
+    "failed_features": [
+      "tests/test_feature_command_aliases.py::test_add_command_and_constructor_register_aliases",
+      "tests/test_feature_command_aliases.py::test_command_attribute",
+      "tests/test_feature_command_aliases.py::test_conflicts_raise_value_error",
+      "tests/test_feature_command_aliases.py::test_get_command_and_list_commands",
+      "tests/test_feature_command_aliases.py::test_help_columns_aligned_on_labels",
+      "tests/test_feature_command_aliases.py::test_help_lists_aliases_once",
+      "tests/test_feature_command_aliases.py::test_invoke_through_alias_uses_primary_name[l]",
+      "tests/test_feature_command_aliases.py::test_invoke_through_alias_uses_primary_name[list]",
+      "tests/test_feature_command_aliases.py::test_invoke_through_alias_uses_primary_name[ls]",
+      "tests/test_feature_command_aliases.py::test_reregistering_drops_old_aliases",
+      "tests/test_feature_command_aliases.py::test_single_string_alias_and_arguments",
+      "tests/test_feature_command_aliases.py::test_unknown_command_still_errors",
+      "tests/test_feature_command_aliases.py::test_usage_error_through_alias_shows_primary_name"
+    ],
+    "anti_tamper": [
+      "git checkout cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 -- tests -> 0",
+      "git clean -fdqx -- tests -> 0"
+    ],
+    "pytest_log_sha256": "16620b69639b62b051bef1b3a80384af10192f1a8f4a3d470bc261e0fd7c7b98"
+  },
+  "f2p_passing_at_base": [],
+  "mutation": {
+    "candidates": 31,
+    "run": 24,
+    "killed": 24,
+    "score": 1.0,
+    "survivors": []
+  },
+  "checks": {
+    "oracle_reward_1": true,
+    "nop_reward_0": true,
+    "regressions_green_at_base": true,
+    "regressions_green_with_oracle": true,
+    "every_feature_test_fails_at_base": true,
+    "deterministic": true,
+    "mutation_score_ge_0_8": true,
+    "instruction_hides_tests": true
+  },
+  "accepted": true,
+  "seconds": 30.93
+}

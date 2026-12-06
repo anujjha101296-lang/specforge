@@ -1,0 +1,104 @@
+{
+  "task_id": "click-duration-type-s1",
+  "guard_tests": [],
+  "oracle": {
+    "reward": 1.0,
+    "fail_to_pass_total": 30,
+    "fail_to_pass_passed": 30,
+    "pass_to_pass_total": 2434,
+    "pass_to_pass_failed": 0,
+    "failed_regressions": [],
+    "failed_features": [],
+    "anti_tamper": [
+      "git checkout cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 -- tests -> 0",
+      "git clean -fdqx -- tests -> 0"
+    ],
+    "pytest_log_sha256": "f8198606e3d71da5c5314e5ca4f9e3fdf201aff0f0f913c9e6d71f3d224b219e"
+  },
+  "oracle_rewards": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "deterministic": true,
+  "nop": {
+    "reward": 0.0,
+    "fail_to_pass_total": 30,
+    "fail_to_pass_passed": 0,
+    "pass_to_pass_total": 2434,
+    "pass_to_pass_failed": 0,
+    "failed_regressions": [],
+    "failed_features": [
+      "tests/test_feature_duration_type.py::test_bare_number_needs_default_unit",
+      "tests/test_feature_duration_type.py::test_bounds_are_inclusive_and_reported",
+      "tests/test_feature_duration_type.py::test_command_line_conversion_and_defaults",
+      "tests/test_feature_duration_type.py::test_command_line_error_message",
+      "tests/test_feature_duration_type.py::test_constructor_validation",
+      "tests/test_feature_duration_type.py::test_exported_from_click_and_types",
+      "tests/test_feature_duration_type.py::test_help_metavar_and_info_dict",
+      "tests/test_feature_duration_type.py::test_invalid_durations[-5m]",
+      "tests/test_feature_duration_type.py::test_invalid_durations[.5h]",
+      "tests/test_feature_duration_type.py::test_invalid_durations[1 h]",
+      "tests/test_feature_duration_type.py::test_invalid_durations[1.5.2h]",
+      "tests/test_feature_duration_type.py::test_invalid_durations[1.h]",
+      "tests/test_feature_duration_type.py::test_invalid_durations[1h1h]",
+      "tests/test_feature_duration_type.py::test_invalid_durations[1h30]",
+      "tests/test_feature_duration_type.py::test_invalid_durations[1w]",
+      "tests/test_feature_duration_type.py::test_invalid_durations[30m1h]",
+      "tests/test_feature_duration_type.py::test_invalid_durations[5y]",
+      "tests/test_feature_duration_type.py::test_invalid_durations[]",
+      "tests/test_feature_duration_type.py::test_invalid_durations[h]",
+      "tests/test_feature_duration_type.py::test_invalid_durations[ms500]",
+      "tests/test_feature_duration_type.py::test_timedelta_passthrough_and_bounds",
+      "tests/test_feature_duration_type.py::test_valid_durations[  45M -expected6]",
+      "tests/test_feature_duration_type.py::test_valid_durations[0s-expected8]",
+      "tests/test_feature_duration_type.py::test_valid_durations[1.5h-expected3]",
+      "tests/test_feature_duration_type.py::test_valid_durations[1D2H3M4S-expected7]",
+      "tests/test_feature_duration_type.py::test_valid_durations[1h30m-expected1]",
+      "tests/test_feature_duration_type.py::test_valid_durations[1m500ms-expected5]",
+      "tests/test_feature_duration_type.py::test_valid_durations[250ms-expected4]",
+      "tests/test_feature_duration_type.py::test_valid_durations[2d4h-expected2]",
+      "tests/test_feature_duration_type.py::test_valid_durations[90s-expected0]"
+    ],
+    "anti_tamper": [
+      "git checkout cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 -- tests -> 0",
+      "git clean -fdqx -- tests -> 0"
+    ],
+    "pytest_log_sha256": "243fd7ad1aa9752fc279315e1371204efd75764280b097568f47cb79544fd34c"
+  },
+  "f2p_passing_at_base": [],
+  "mutation": {
+    "candidates": 37,
+    "run": 34,
+    "killed": 32,
+    "score": 0.941,
+    "survivors": [
+      {
+        "file": "src/click/types.py",
+        "line": 620,
+        "op": "not -> <del>",
+        "code": "raise ValueError(\"'min' must be greater than 'max'.\")",
+        "killed": false
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 696,
+        "op": "return -> return None and",
+        "code": "return None and \"Duration\"",
+        "killed": false
+      }
+    ]
+  },
+  "checks": {
+    "oracle_reward_1": true,
+    "nop_reward_0": true,
+    "regressions_green_at_base": true,
+    "regressions_green_with_oracle": true,
+    "every_feature_test_fails_at_base": true,
+    "deterministic": true,
+    "mutation_score_ge_0_8": true,
+    "instruction_hides_tests": true
+  },
+  "accepted": true,
+  "seconds": 30.9
+}

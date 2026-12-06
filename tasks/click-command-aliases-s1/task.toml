@@ -1,0 +1,44 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "specforge/click-command-aliases-s1"
+version = "1.0.0"
+description = "Command aliases for click.Group"
+keywords = ["python", "cli", "click", "feature", "command-aliases"]
+
+[[task.authors]]
+name = "SpecForge (Anuj Kumar Jha)"
+
+[metadata]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click.git"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+release_tag = "8.5.1"
+license = "BSD-3-Clause"
+family = "command-aliases"
+subsystem = "click/core.py (Command, Group dispatch/help)"
+interaction = "subcommand dispatch, registration conflicts, help listing"
+seed = 1
+generator = "specforge 1.0.0"
+harbor_spec_version = "0.25.0"
+fail_to_pass_count = 13
+pass_to_pass_count = 2434
+
+[metadata.harbor.lint]
+ignore = ["shared-verifier"]  # SWE-style grading must see the agent-modified /app
+
+[metadata.knobs]
+style = "parens"
+
+[verifier]
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 4096

@@ -1,0 +1,65 @@
+{
+  "task_id": "click-help-examples-s1",
+  "guard_tests": [
+    "tests/test_feature_help_examples.py::test_no_examples_no_section"
+  ],
+  "oracle": {
+    "reward": 1.0,
+    "fail_to_pass_total": 11,
+    "fail_to_pass_passed": 11,
+    "pass_to_pass_total": 2435,
+    "pass_to_pass_failed": 0,
+    "failed_regressions": [],
+    "failed_features": [],
+    "anti_tamper": [
+      "git checkout cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 -- tests -> 0",
+      "git clean -fdqx -- tests -> 0"
+    ],
+    "pytest_log_sha256": "d3dcde3982cd1a8a09d6a8c460bcd2c3bb105c96b8a3d7d256988a38ea77e45d"
+  },
+  "oracle_rewards": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "deterministic": true,
+  "nop": {
+    "reward": 0.0,
+    "fail_to_pass_total": 11,
+    "fail_to_pass_passed": 0,
+    "pass_to_pass_total": 2435,
+    "pass_to_pass_failed": 0,
+    "failed_regressions": [],
+    "failed_features": [
+      "tests/test_feature_help_examples.py::test_description_less_example_and_braces",
+      "tests/test_feature_help_examples.py::test_examples_attribute_is_normalised",
+      "tests/test_feature_help_examples.py::test_format_examples_method",
+      "tests/test_feature_help_examples.py::test_golden_help_output",
+      "tests/test_feature_help_examples.py::test_group_section_after_commands_and_prog_is_command_path",
+      "tests/test_feature_help_examples.py::test_invalid_examples_raise_type_error[bad0]",
+      "tests/test_feature_help_examples.py::test_invalid_examples_raise_type_error[bad1]",
+      "tests/test_feature_help_examples.py::test_invalid_examples_raise_type_error[bad2]",
+      "tests/test_feature_help_examples.py::test_invalid_examples_raise_type_error[bad3]",
+      "tests/test_feature_help_examples.py::test_invalid_examples_raise_type_error[bad4]",
+      "tests/test_feature_help_examples.py::test_section_sits_between_options_and_epilog"
+    ],
+    "anti_tamper": [
+      "git checkout cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 -- tests -> 0",
+      "git clean -fdqx -- tests -> 0"
+    ],
+    "pytest_log_sha256": "56f6b42d1c05477d34971151702d603c79baefb1ac5f977abc55c9671b66447e"
+  },
+  "f2p_passing_at_base": [],
+  "checks": {
+    "oracle_reward_1": true,
+    "nop_reward_0": true,
+    "regressions_green_at_base": true,
+    "regressions_green_with_oracle": true,
+    "every_feature_test_fails_at_base": true,
+    "deterministic": true,
+    "mutation_score_ge_0_8": true,
+    "instruction_hides_tests": true
+  },
+  "accepted": true,
+  "seconds": 22.73
+}

@@ -1,0 +1,12 @@
+{
+ "task_id": "click-command-aliases-s2",
+ "repo": "pallets/click",
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "release_tag": "8.5.1",
+ "family": "command-aliases",
+ "knobs": {
+  "style": "parens"
+ },
+ "seed": 2,
+ "test_file": "test_feature_command_aliases.py"
+}
